@@ -5,13 +5,13 @@
 button,.primary,.whatsapp-send{min-height:44px}
 
 /* Mensagens de status: aviso flutuante que some sozinho (api.js controla a classe ds-hide) */
-.ds-toast{position:fixed!important;left:50%;bottom:20px;z-index:9999;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));margin:0!important;padding:12px 20px!important;border:0!important;border-radius:999px!important;background:#18392c!important;color:#fff!important;font:600 14px/1.45 system-ui,-apple-system,sans-serif!important;text-align:center;box-shadow:0 14px 34px #10261f45;transition:opacity .25s,transform .25s}
+.ds-toast{position:fixed!important;left:50%;bottom:20px;z-index:9999;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));margin:0!important;padding:12px 20px!important;border:0!important;border-radius:999px!important;background:#1C1917!important;color:#fff!important;font:600 14px/1.45 system-ui,-apple-system,sans-serif!important;text-align:center;box-shadow:0 14px 34px #10261f45;transition:opacity .25s,transform .25s}
 .ds-toast.ds-hide,.ds-toast:empty{opacity:0;transform:translate(-50%,14px);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.ds-toast{transition:none}}
 
 /* Cards de números: sem card sozinho na linha; o último (resultado) ganha destaque no caixa */
 .metrics{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
-#cashmetrics .metric:last-child{background:#18392c;border-color:#18392c;color:#fff}
+#cashmetrics .metric:last-child{background:#1C1917;border-color:#1C1917;color:#fff}
 #cashmetrics .metric:last-child span{color:#d6e4dc}#cashmetrics .metric:last-child strong{color:#fff}
 
 /* Agenda do chefe: a agenda do dia vem logo depois do botão de registrar; ferramentas ficam embaixo */
@@ -128,7 +128,7 @@ button:not(:disabled):active,.primary:active{transform:scale(.97)!important;tran
 header .brand small{font-size:10px}
 nav .nav{font-size:15px;color:#5f6a5c}
 header .demo{display:none}
-#runtime{background:#e9eee5;color:#18392c;border-radius:12px;font-size:15px;padding:14px 18px}
+#runtime{background:#e9eee5;color:#1C1917;border-radius:12px;font-size:15px;padding:14px 18px}
 #runtime:empty{display:none}
 .steps{font-size:14px!important;color:#8a6a3a!important}
 .steps b{display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;transition:background .3s,color .3s}
@@ -136,12 +136,12 @@ header .demo{display:none}
 .steps i{transition:background .4s}
 #booking:has(.service-card[aria-pressed=true]) .steps b:nth-of-type(1),
 #booking:has(#barberchoice option:checked:not([value=""])) .steps b:nth-of-type(2),
-#booking:has(#timechoice option:checked:not([value=""])) .steps b:nth-of-type(3){background:#18392c;color:#d8b67c!important}
+#booking:has(#timechoice option:checked:not([value=""])) .steps b:nth-of-type(3){background:#1C1917;color:#d8b67c!important}
 #booking:has(.service-card[aria-pressed=true]) .steps b:nth-of-type(1) span,
 #booking:has(#barberchoice option:checked:not([value=""])) .steps b:nth-of-type(2) span,
 #booking:has(#timechoice option:checked:not([value=""])) .steps b:nth-of-type(3) span{color:#fff!important}
 #booking:has(.service-card[aria-pressed=true]) .steps i:nth-of-type(1),
-#booking:has(#barberchoice option:checked:not([value=""])) .steps i:nth-of-type(2){background:#18392c}
+#booking:has(#barberchoice option:checked:not([value=""])) .steps i:nth-of-type(2){background:#1C1917}
 /* Data: rótulo e campo embaixo do título, sem ficar espremido ao lado */
 #booking article .row:has(#date){display:block}
 #booking .booking-date-field{display:block;max-width:340px;margin-top:12px}
@@ -149,10 +149,10 @@ header .demo{display:none}
 /* Barbeiro e horário: botões de toque no lugar das listas (choice-chips.js) */
 .choice-chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
 .choice-chips:has(+#timechoice){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-.choice-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:10px 18px;border:2px solid #d9ded5;border-radius:14px;background:#fff;color:#18392c;font:700 17px 'DM Sans',sans-serif;cursor:pointer;transition:border-color .18s,background .18s,color .18s}
+.choice-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:10px 18px;border:2px solid #d9ded5;border-radius:14px;background:#fff;color:#1C1917;font:700 17px 'DM Sans',sans-serif;cursor:pointer;transition:border-color .18s,background .18s,color .18s}
 .choice-chip small{font-size:12px;font-weight:500;color:#5f6a5c}
 .choice-chip:not(:disabled):hover{border-color:#9e8151}
-.choice-chip[aria-pressed=true]{background:#18392c;border-color:#18392c;color:#fff}
+.choice-chip[aria-pressed=true]{background:#1C1917;border-color:#1C1917;color:#fff}
 .choice-chip[aria-pressed=true] small{color:#d6e4dc}
 .choice-chip:disabled{opacity:.5;cursor:not-allowed}
 .choice-empty{margin:0;padding:14px 16px;border:1px dashed #cfd5cb;border-radius:14px;color:#5f6a5c;font-size:15px}
@@ -162,12 +162,12 @@ header .demo{display:none}
 .summary .details p{font-size:14px}
 .summary .details span{color:#5f6a5c}
 .summary .footnote,.summary .help,.note{font-size:13px!important;color:#5f6a5c}
-#confirm:not(:disabled){box-shadow:0 10px 24px #18392c40}
+#confirm:not(:disabled){box-shadow:0 10px 24px #1C191740}
 
 /* Entrada: campo de senha com botão Mostrar (entry-ui.js) */
 .password-field{position:relative;display:block}
 .password-field input{width:100%;padding-right:92px!important}
-.password-toggle{position:absolute;right:6px;top:50%;margin-top:3px;transform:translateY(-50%);min-height:40px!important;padding:0 12px;border:0;border-radius:8px!important;background:transparent;color:#18392c;font-size:14px;font-weight:600;box-shadow:none!important}
+.password-toggle{position:absolute;right:6px;top:50%;margin-top:3px;transform:translateY(-50%);min-height:40px!important;padding:0 12px;border:0;border-radius:8px!important;background:transparent;color:#1C1917;font-size:14px;font-weight:600;box-shadow:none!important}
 .password-toggle:hover{background:#eef1ec;transform:translateY(-50%)!important}
 .password-toggle:active{transform:translateY(-50%) scale(.95)!important}
 
@@ -188,9 +188,9 @@ footer{font-size:13px!important;color:#5f6a5c}
 /* Celular: barra fixa de confirmação (booking-bar.js) */
 .booking-bar{display:none}
 @media(max-width:850px){
- .booking-bar:not([hidden]){position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fffefa;border-top:1px solid #e3e4dc;box-shadow:0 -10px 30px #18392c14}
- .booking-bar p{margin:0;font-size:16px;font-weight:700;color:#18392c;min-width:0}
- .booking-bar button{flex:0 0 auto;min-height:48px;padding:0 22px;border:0;background:#18392c;color:#fff;font-size:16px}
+ .booking-bar:not([hidden]){position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fffefa;border-top:1px solid #e3e4dc;box-shadow:0 -10px 30px #1C191714}
+ .booking-bar p{margin:0;font-size:16px;font-weight:700;color:#1C1917;min-width:0}
+ .booking-bar button{flex:0 0 auto;min-height:48px;padding:0 22px;border:0;background:#1C1917;color:#fff;font-size:16px}
  .booking-bar button:disabled{background:#9aa79e}
  body.has-booking-bar{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  body.has-booking-bar .install-app{bottom:90px}
@@ -199,16 +199,16 @@ footer{font-size:13px!important;color:#5f6a5c}
 @keyframes ds-bar-in{from{transform:translateY(100%)}to{transform:none}}
 
 /* Área do barbeiro: agenda do dia como linha do tempo, próximo cliente em destaque, comissão em primeiro plano */
-#barbername{font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:500;color:#18392c}
-#barberlogout{background:#fff!important;color:#18392c!important;border:1px solid #d9ded5!important;box-shadow:none!important;padding:0 18px}
+#barbername{font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:500;color:#1C1917}
+#barberlogout{background:#fff!important;color:#1C1917!important;border:1px solid #d9ded5!important;box-shadow:none!important;padding:0 18px}
 .barber-updates{padding:18px 20px!important;border-radius:16px!important}
 .barber-updates .help{font-size:14px;color:#5f6a5c}
 .update-item{position:relative;margin:0!important;padding:10px 0 10px 16px;border-top:1px solid #edf0e6;font-size:15px!important;line-height:1.45}
 .update-item.fresh:before{content:"";position:absolute;left:0;top:17px;width:7px;height:7px;border-radius:50%;background:#d1203a}
 .barber-daynav{display:flex;align-items:end;gap:8px;margin:22px 0 4px}
-.barber-daynav label{flex:1;font-size:14px;font-weight:600;color:#18392c}
+.barber-daynav label{flex:1;font-size:14px;font-weight:600;color:#1C1917}
 .barber-daynav input{width:100%;min-height:48px;font-size:16px}
-.barber-daynav button{min-width:48px;min-height:48px;padding:0 14px;background:#fff!important;color:#18392c!important;border:1px solid #d9ded5!important;font-size:20px;font-weight:700}
+.barber-daynav button{min-width:48px;min-height:48px;padding:0 14px;background:#fff!important;color:#1C1917!important;border:1px solid #d9ded5!important;font-size:20px;font-weight:700}
 #barbertoday{font-size:15px}
 .barber-count{margin:6px 0 0;font-size:15px;color:#5f6a5c;font-weight:600}
 #barberday-list{grid-template-columns:1fr!important;gap:10px;margin-top:14px}
@@ -217,16 +217,16 @@ footer{font-size:13px!important;color:#5f6a5c}
 #barberday-list .my-booking.is-off h3{text-decoration:line-through;text-decoration-color:#9b473b80}
 #barberday-list .my-booking:has(.is-arrived){border-left-color:#1c4fa0}
 #barberday-list .my-booking:has(.status-pill:not([class*=is-])){border-left-color:#1f5a3c}
-#barberday-list .my-booking.is-next{border:2px solid #18392c;border-left-width:6px;box-shadow:0 14px 34px #18392c24}
+#barberday-list .my-booking.is-next{border:2px solid #1C1917;border-left-width:6px;box-shadow:0 14px 34px #1C191724}
 #barberday-list .my-booking.is-next h3:before{content:"PRÓXIMO CLIENTE";display:block;margin-bottom:4px;font-size:11px;letter-spacing:1.5px;color:#8a6a3a}
-#barbermetrics .metric:last-child{background:#18392c;border-color:#18392c}
+#barbermetrics .metric:last-child{background:#1C1917;border-color:#1C1917}
 #barbermetrics .metric:last-child span{color:#d6e4dc}
 #barbermetrics .metric:last-child strong{color:#fff}
 #barbermetrics .metric span{font-size:14px;color:#5f6a5c}
 #barberarea>.help{font-size:14px;color:#5f6a5c}
 @media(max-width:760px){#barbername{font-size:26px}#barbermetrics .metric:last-child{grid-column:1/-1;order:-1}}
 @media(prefers-reduced-motion:no-preference){#barberday-list .my-booking.is-next{animation:ds-rise .5s cubic-bezier(.2,.8,.2,1) both,ds-next 2.4s 1s ease-in-out 2}}
-@keyframes ds-next{50%{box-shadow:0 14px 34px #18392c24,0 0 0 6px #c4924233}}
+@keyframes ds-next{50%{box-shadow:0 14px 34px #1C191724,0 0 0 6px #c4924233}}
 .barber-daynav label{margin:0!important}.barber-daynav input{margin:6px 0 0!important}
 
 /* Painel do chefe: textos pequenos legíveis (mín. 11–13px) e cinzas com contraste ≥ 4,5:1 */
@@ -247,9 +247,9 @@ footer{font-size:13px!important;color:#5f6a5c}
 .section-intro p,.staff-tabpanel>p,.staff-tabpanel .help{color:#5f6a5c}
 
 /* Ações secundárias deixam de competir com a principal */
-#financecsv,#financeprint{background:#fff!important;color:#18392c!important;border:1px solid #c9d1c6!important;box-shadow:none}
-.catalog-actions button{background:#fff!important;color:#18392c!important;border:1px solid #c9d1c6!important;box-shadow:none}
-.catalog-actions button:first-child{background:#18392c!important;color:#fff!important;border-color:#18392c!important}
+#financecsv,#financeprint{background:#fff!important;color:#1C1917!important;border:1px solid #c9d1c6!important;box-shadow:none}
+.catalog-actions button{background:#fff!important;color:#1C1917!important;border:1px solid #c9d1c6!important;box-shadow:none}
+.catalog-actions button:first-child{background:#1C1917!important;color:#fff!important;border-color:#1C1917!important}
 /* O último botão é sempre Desativar/Ativar: vermelho discreto para não ser tocado por engano */
 .catalog-actions button:last-child:not(:first-child){color:#9b473b!important;border-color:#e1c8c1!important}
 .no-show-button{background:#fff!important;color:#8a5b31!important;border:1px solid #e3cdb0!important}
@@ -263,7 +263,7 @@ footer{font-size:13px!important;color:#5f6a5c}
  .staff-nav{display:flex!important;flex-flow:row nowrap!important;width:auto!important;max-width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
  .staff-nav::-webkit-scrollbar{display:none}
  .staff-nav button,.attendance-nav-link{flex:0 0 auto;width:auto!important;min-height:44px;padding:10px 14px!important;white-space:nowrap;scroll-snap-align:start;background:#fff;border:1px solid #e3e4dc!important}
- .staff-nav button[aria-selected=true]{border-color:#18392c!important}
+ .staff-nav button[aria-selected=true]{border-color:#1C1917!important}
  .staff-nav-label,.sidebar-caption{display:none}
  .staff-shell{grid-template-columns:minmax(0,1fr)!important}.staff-content{min-width:0}.finance-table-wrap{overflow-x:auto}
  .hours-day{flex-wrap:wrap}.hours-day input{min-width:0}

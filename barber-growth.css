@@ -1,6 +1,6 @@
 /* Área do barbeiro: ganhos do mês e avaliações (barber-growth.js) */
 .barber-growth{display:grid;gap:14px;margin:18px 0 26px}
-.barber-goal{padding:22px;border-radius:18px;background:#18392c;color:#fff}
+.barber-goal{padding:22px;border-radius:18px;background:#1C1917;color:#fff}
 .barber-goal-eyebrow{margin:0 0 6px;font:700 11px DM Sans,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d8b67c}
 .barber-goal-value{margin:0;font:600 26px/1.2 'Playfair Display',Georgia,serif;color:#fff}
 .barber-goal-bar{height:12px;margin:14px 0 6px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
@@ -21,5 +21,5 @@
 .barber-settlement-line{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:14px;color:#3c5247}
 .barber-settlement-item{color:#9b473b}
 .barber-settlement-item.is-carry{color:#8a5b31;opacity:.8}
-.barber-settlement-total{margin-top:12px;padding-top:10px;border-top:2px solid #18392c;font-size:17px;color:#18392c}
+.barber-settlement-total{margin-top:12px;padding-top:10px;border-top:2px solid #1C1917;font-size:17px;color:#1C1917}
 .barber-settlement-none{margin:8px 0 0;font-size:13px;color:#5d6b62}
