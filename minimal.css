@@ -1,0 +1,121 @@
+/* Visual do painel da equipe: fundo claro, cartões brancos bem arredondados com sombra leve, menu lateral agrupado,
+   tipografia sem serifa e botões em pílula. Carregado por último no admin.html: só muda a aparência, nada de comportamento. */
+.staff-page{--m-bg:#f7f7f5;--m-card:#fff;--m-ink:#1c1917;--m-muted:#78716c;--m-soft:#f2f2f0;--m-line:#ebebe8;--m-accent:#ea580c;
+ --m-radius:20px;--m-shadow:0 1px 2px rgba(28,25,23,.04),0 8px 24px rgba(28,25,23,.05);
+ background:var(--m-bg)!important;color:var(--m-ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+.staff-page main{max-width:1480px;padding:20px 28px}
+.staff-page :is(h1,h2,h3,h4){font-family:inherit!important;letter-spacing:-.015em;color:var(--m-ink)}
+
+/* Cabeçalho enxuto: marca à esquerda, tema à direita */
+.staff-page .staff-header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0 4px!important;margin:0 0 18px}
+.staff-page .barber-pole{display:none}
+.staff-page .staff-seal{width:38px;height:38px;border:0;border-radius:11px;background:var(--m-ink);color:#fff;font:600 14px/1 inherit}
+.staff-page .staff-brand div>span{font-size:11px;letter-spacing:.04em;color:var(--m-muted)}
+.staff-page .staff-brand h1{font-size:16px;font-weight:600;margin:2px 0 0}
+.staff-page .staff-header-note{font-size:11px;letter-spacing:.06em;color:var(--m-muted)}
+.staff-page .theme-toggle{border-color:var(--m-line);font-weight:500}
+
+/* Menu lateral */
+.staff-page .staff-shell{grid-template-columns:244px minmax(0,1fr);gap:28px}
+.staff-page .staff-sidebar{top:16px;min-height:calc(100vh - 110px);display:flex;flex-direction:column;background:var(--m-card)!important;border:0!important;border-radius:var(--m-radius);box-shadow:var(--m-shadow)!important;padding:14px!important}
+.staff-page .staff-nav-label,.staff-page .sidebar-caption{display:none}
+.staff-page .staff-nav{display:flex!important;flex-direction:column;gap:2px;flex:1}
+.staff-page .staff-nav button{order:20;display:flex;align-items:center;gap:11px;min-height:40px;padding:8px 12px;border-radius:12px!important;background:transparent;color:#44403c;font-size:14px;font-weight:500;box-shadow:none!important;transform:none!important}
+.staff-page .staff-nav button:hover{background:var(--m-soft)}
+.staff-page .staff-nav button[aria-selected=true]{background:var(--m-ink)!important;color:#fff;box-shadow:none!important}
+.staff-page .nav-icon{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.staff-page .staff-nav-group{order:20;margin:16px 12px 4px;font-size:12px;font-weight:500;color:var(--m-muted)}
+/* Ordem dos grupos: Início · Dia a dia · Negócio · Divulgar · Ajuda (no rodapé do menu) */
+#nav-dashboard{order:0!important}.group-agenda{order:1!important}#nav-agenda{order:2!important}#nav-atendimentos{order:3!important}#nav-caixa{order:4!important}
+.group-financeiro{order:5!important}#nav-financeiro{order:6!important}#nav-servicos{order:7!important}#nav-barbeiros{order:8!important}
+.group-campanhas{order:9!important}#nav-campanhas{order:10!important}.group-manual{order:11!important;margin-top:auto!important;padding-top:16px}#nav-manual{order:12!important}
+.role-attendant .staff-nav-group{display:none}
+.role-attendant .staff-nav button{order:0!important}
+.role-attendant .staff-sidebar{min-height:0}
+
+/* Título da página e ações */
+.staff-page .staff-toolbar{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 2px 0!important;margin-bottom:22px}
+.staff-page .staff-toolbar h2{font-size:28px!important;font-weight:600;margin:4px 0 0}
+.staff-page .staff-eyebrow{font-size:11px;letter-spacing:.06em;color:var(--m-muted);font-weight:500}
+body.staff-page:has(#tab-dashboard:not([hidden])) .staff-toolbar>div:first-child{visibility:hidden}
+body.staff-page:has(#tab-dashboard:not([hidden])) .staff-toolbar{margin-bottom:-24px;position:relative;z-index:2}
+body.staff-page:has(#tab-dashboard:not([hidden])) #datefilters{display:none}
+.staff-page .staff-logout{border-radius:999px!important;background:var(--m-card)!important;color:#44403c!important;border:1px solid var(--m-line)!important;font-size:13px;padding:8px 16px}
+
+/* Cartões e blocos: brancos, sem borda, sombra leve */
+.staff-page :is(.metric,.ranking-panel,.bi-card,.catalog-form,.catalog-list,.cash-card,.availability-desk,.new-booking,.whatsapp-settings,.finance-table-wrap,.barber-agenda,.visit-card,.visit-editor,.overview-card,.overview-chart,.finance-detail-card,.no-preference-summary,.staff-filters,.finance-filters,.bi-filters,.cash-date){background:var(--m-card)!important;border:0!important;border-radius:var(--m-radius)!important;box-shadow:var(--m-shadow)!important}
+.staff-page .metric span,.staff-page .overview-label{color:var(--m-muted);font-size:13px}
+.staff-page .metric strong{font-weight:600;letter-spacing:-.02em}
+.staff-page .overview-title{font-size:24px;font-weight:600}
+.staff-page .section-intro h3{font-size:22px;font-weight:600}
+.staff-page .section-intro p,.staff-page .help{color:var(--m-muted)}
+.staff-page .barber-heading{background:var(--m-ink)!important}
+
+/* Campos e botões */
+.staff-page :is(input,select,textarea){border-color:#e4e4e2!important;border-radius:12px!important;background:#fff!important}
+.staff-page .staff-content button:not(.staff-nav button):not(.cancel-close):not(.today-pill){border-radius:999px!important}
+.staff-page .staff-content button:not(:disabled):hover{transform:none!important;box-shadow:none!important}
+
+/* Início: saudação, resumo do dia e cartões */
+.staff-page #today{margin:0 0 32px}
+.today-date{margin:8px 0 6px;color:var(--m-muted);font-size:14px}
+.today-hello{margin:0;font-size:clamp(34px,4.4vw,52px)!important;font-weight:600;line-height:1.05;letter-spacing:-.035em!important}
+.today-sub{margin:10px 0 20px;color:#57534e;font-size:16px}
+.today-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.today-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--m-line);border-radius:999px!important;background:var(--m-card);color:var(--m-ink);font-size:14px;font-weight:600;box-shadow:var(--m-shadow)}
+.today-pill.is-primary{background:var(--m-ink);border-color:var(--m-ink);color:#fff}
+.today-pill:hover{transform:none!important;box-shadow:var(--m-shadow)!important;filter:brightness(1.08)}
+.today-icon{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.today-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.today-card{padding:22px 24px;background:var(--m-card);border-radius:var(--m-radius);box-shadow:var(--m-shadow);text-align:center}
+.today-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;text-align:left}
+.today-card-head .today-icon{width:34px;height:34px;padding:8px;border-radius:10px;background:var(--m-soft);color:#57534e}
+.today-card-head h3{margin:0;font-size:15px;font-weight:600}
+.today-big{margin:4px 0 2px;font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.today-hint{margin:0;color:var(--m-muted);font-size:13px}
+.today-gauge{display:block;width:min(220px,100%);margin:18px auto 0}
+.today-gauge .gauge-track,.today-gauge .gauge-fill{fill:none;stroke-width:9;stroke-linecap:round}
+.today-gauge .gauge-track{stroke:var(--m-soft)}
+.today-gauge .gauge-fill{stroke:var(--m-ink)}
+.today-gauge .gauge-value{font-size:16px;font-weight:600;fill:var(--m-ink)}
+.today-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:340px;margin:24px auto 0}
+.today-dot{width:14px;height:22px;border-radius:7px;background:var(--m-soft)}
+.today-dot.is-done{background:var(--m-ink)}
+.today-dot.is-arrived{background:var(--m-accent)}
+.today-dot.is-missed{background:#dc2626}
+.today-day{text-align:left}
+.today-timeline{overflow-x:auto;padding-bottom:4px}
+.today-lane{display:grid;grid-template-columns:150px minmax(560px,1fr);gap:12px;align-items:center;min-height:58px}
+.today-lane+.today-lane{border-top:1px solid var(--m-line)}
+.today-lane:first-child{min-height:24px;border:0}
+.today-scale{position:relative;height:20px}
+.today-scale span{position:absolute;transform:translateX(-50%);color:var(--m-muted);font-size:12px}
+.today-scale span:first-child{transform:none}
+.today-who{display:flex;align-items:center;gap:10px;min-width:0}
+.today-who strong{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-who small{color:var(--m-muted);font-size:12px}
+.today-initials{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--m-soft);color:#57534e;font-size:11px;font-weight:600}
+.today-track{position:relative;height:46px}
+.today-slot{position:absolute;top:4px;bottom:4px;min-width:34px;overflow:hidden;padding:5px 8px;border-radius:10px;background:var(--m-soft);color:#44403c;font-size:12px;line-height:1.25}
+.today-slot strong,.today-slot small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-slot small{opacity:.75;font-size:11px}
+.today-slot.is-arrived{background:#fdba74;color:#431407}
+.today-slot.is-done{background:#e7e5e4;color:#78716c}
+.today-slot.is-missed{background:#fee2e2;color:#991b1b;text-decoration:line-through}
+.today-now{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:2px;background:var(--m-accent)}
+
+@media(max-width:1150px){.staff-page .staff-shell{grid-template-columns:210px minmax(0,1fr);gap:20px}}
+@media(max-width:760px){
+ .staff-page main{padding:14px}
+ .staff-page .staff-shell{grid-template-columns:1fr}
+ .staff-page .staff-sidebar{position:static;min-height:0;padding:8px!important;border-radius:16px}
+ .staff-page .staff-nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;scrollbar-width:none}
+ .staff-page .staff-nav::-webkit-scrollbar{display:none}
+ .staff-page .staff-nav button{flex:0 0 auto;min-height:44px;padding:8px 12px}
+ .staff-page .staff-nav-group{display:none}
+ body.staff-page:has(#tab-dashboard:not([hidden])) .staff-toolbar{margin-bottom:0}
+ body.staff-page:has(#tab-dashboard:not([hidden])) .staff-toolbar>div:first-child{display:none}
+ .today-cards{grid-template-columns:1fr}
+ .today-lane{grid-template-columns:110px minmax(480px,1fr)}
+}
+@media print{.staff-page #today{display:none}}

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const nodes=new Map(),events={};
-function node(id){if(!nodes.has(id))nodes.set(id,{hidden:false,value:'all',setAttribute(k,v){this[k]=v;},append(){},click(){this.onclick();},focus(){},scrollIntoView(){},closest(){return node('details');}});return nodes.get(id);}
+function node(id){if(!nodes.has(id))nodes.set(id,{hidden:false,value:'all',lastChild:{},setAttribute(k,v){this[k]=v;},append(){},click(){this.onclick();},focus(){},scrollIntoView(){},closest(){return node('details');}});return nodes.get(id);}
 const ctx={document:{getElementById:node,querySelector:node,body:{classList:{toggle(){}}}},location:{pathname:'/admin.html',search:'?demo=atendente',hash:''},history:{replaceState(a,b,url){ctx.url=url;}},CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}};
 ctx.window={addEventListener(type,fn){events[type]=fn;},dispatchEvent(){}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../staff-tabs.js'),'utf8'),ctx);
@@ -8,6 +8,7 @@ const tabs=ctx.window.StaffTabs;
 tabs.setRole('attendant');
 assert.equal(node('tab-atendimentos').hidden,false);
 assert.equal(node('staffpagetitle').textContent,'Balcão do dia');
+assert.equal(node('nav-atendimentos').lastChild.textContent,'Balcão do dia','troca só o texto do botão e mantém o ícone');
 assert.equal(node('visitstate').value,'active');
 assert.equal(node('nav-financeiro').hidden,true);
 ctx.location.hash='#financeiro';events.hashchange();
