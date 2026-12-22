@@ -1,8 +1,9 @@
 /* Visual do painel da equipe: fundo claro, cartões brancos bem arredondados com sombra leve, menu lateral agrupado,
    tipografia sem serifa e botões em pílula. Carregado por último no admin.html: só muda a aparência, nada de comportamento. */
-.staff-page{--m-bg:#f7f7f5;--m-card:#fff;--m-ink:#1c1917;--m-muted:#78716c;--m-soft:#f2f2f0;--m-line:#ebebe8;--m-accent:#ea580c;
- --m-radius:20px;--m-shadow:0 1px 2px rgba(28,25,23,.04),0 8px 24px rgba(28,25,23,.05);
- background:var(--m-bg)!important;color:var(--m-ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+/* Variáveis no :root para o tema escuro (tema.js) conseguir trocar as cores */
+:root{--m-bg:#f7f7f5;--m-card:#fff;--m-ink:#1c1917;--m-muted:#78716c;--m-soft:#f2f2f0;--m-line:#ebebe8;--m-accent:#ea580c;
+ --m-radius:20px;--m-shadow:0 1px 2px rgba(28,25,23,.04),0 8px 24px rgba(28,25,23,.05);}
+.staff-page{background:var(--m-bg)!important;color:var(--m-ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
 .staff-page main{max-width:1480px;padding:20px 28px}
 .staff-page :is(h1,h2,h3,h4){font-family:inherit!important;letter-spacing:-.015em;color:var(--m-ink)}
 
@@ -45,19 +46,26 @@ body.staff-page:has(#tab-dashboard:not([hidden])) #datefilters{display:none}
 /* Cartões e blocos: brancos, sem borda, sombra leve */
 .staff-page :is(.metric,.ranking-panel,.bi-card,.catalog-form,.catalog-list,.cash-card,.availability-desk,.new-booking,.whatsapp-settings,.finance-table-wrap,.barber-agenda,.visit-card,.visit-editor,.overview-card,.overview-chart,.finance-detail-card,.no-preference-summary,.staff-filters,.finance-filters,.bi-filters,.cash-date){background:var(--m-card)!important;border:0!important;border-radius:var(--m-radius)!important;box-shadow:var(--m-shadow)!important}
 .staff-page .metric span,.staff-page .overview-label{color:var(--m-muted);font-size:13px}
-.staff-page .metric strong{font-weight:600;letter-spacing:-.02em}
+.staff-page .metric strong{font-family:inherit!important;font-weight:600;letter-spacing:-.02em;color:var(--m-ink)}
+.staff-page .metric:before{display:none}
+.staff-page .ranking-track{background:var(--m-soft)}
+.staff-page .ranking-track div{background:var(--m-ink)}
 .staff-page .overview-title{font-size:24px;font-weight:600}
 .staff-page .section-intro h3{font-size:22px;font-weight:600}
 .staff-page .section-intro p,.staff-page .help{color:var(--m-muted)}
 .staff-page .barber-heading{background:var(--m-ink)!important}
 
-/* Campos e botões */
+/* Campos e botões (o :where não aumenta a prioridade: só troca o verde antigo do botão padrão do admin.css) */
+:where(.staff-page) button{background:var(--m-ink)}
 .staff-page :is(input,select,textarea){border-color:#e4e4e2!important;border-radius:12px!important;background:#fff!important}
 .staff-page .staff-content button:not(.staff-nav button):not(.cancel-close):not(.today-pill){border-radius:999px!important}
 .staff-page .staff-content button:not(:disabled):hover{transform:none!important;box-shadow:none!important}
 
 /* Início: saudação, resumo do dia e cartões */
-.staff-page #today{margin:0 0 32px}
+.staff-page #today{margin:0 0 28px}
+/* O resumo do dia fica acima da barra Visão geral / Análise do período (a barra é posta no topo da aba pelo subtabs.js) */
+#tab-dashboard:not([hidden]){display:flex;flex-direction:column}
+#tab-dashboard>#today{order:-1}
 .today-date{margin:8px 0 6px;color:var(--m-muted);font-size:14px}
 .today-hello{margin:0;font-size:clamp(34px,4.4vw,52px)!important;font-weight:600;line-height:1.05;letter-spacing:-.035em!important}
 .today-sub{margin:10px 0 20px;color:#57534e;font-size:16px}
@@ -73,14 +81,14 @@ body.staff-page:has(#tab-dashboard:not([hidden])) #datefilters{display:none}
 .today-card-head h3{margin:0;font-size:15px;font-weight:600}
 .today-big{margin:4px 0 2px;font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
 .today-hint{margin:0;color:var(--m-muted);font-size:13px}
-.today-gauge{display:block;width:min(220px,100%);margin:18px auto 0}
+.today-gauge{display:block;width:min(220px,100%);margin:18px auto 0;color:var(--m-ink)}
 .today-gauge .gauge-track,.today-gauge .gauge-fill{fill:none;stroke-width:9;stroke-linecap:round}
-.today-gauge .gauge-track{stroke:var(--m-soft)}
-.today-gauge .gauge-fill{stroke:var(--m-ink)}
-.today-gauge .gauge-value{font-size:16px;font-weight:600;fill:var(--m-ink)}
+.today-gauge .gauge-track{stroke:currentColor;opacity:.1}
+.today-gauge .gauge-fill{stroke:currentColor}
+.today-gauge .gauge-value{font-size:16px;font-weight:600;fill:currentColor}
 .today-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:340px;margin:24px auto 0}
-.today-dot{width:14px;height:22px;border-radius:7px;background:var(--m-soft)}
-.today-dot.is-done{background:var(--m-ink)}
+.today-dot{width:14px;height:22px;border-radius:7px;background:#e2e0dd}
+.today-dot.is-done{color:var(--m-ink);background:currentColor}
 .today-dot.is-arrived{background:var(--m-accent)}
 .today-dot.is-missed{background:#dc2626}
 .today-day{text-align:left}
@@ -119,3 +127,6 @@ body.staff-page:has(#tab-dashboard:not([hidden])) #datefilters{display:none}
  .today-lane{grid-template-columns:110px minmax(480px,1fr)}
 }
 @media print{.staff-page #today{display:none}}
+/* Tema escuro: item ativo do menu e botão principal ficam claros para não sumirem no fundo escuro.
+   Com filter: o tema.js só reescreve cores de fundo, borda e texto, então esta regra passa como está. */
+:root[data-theme=dark] body.staff-page .staff-nav button[aria-selected=true],:root[data-theme=dark] body.staff-page .today-pill.is-primary{filter:invert(1)}
