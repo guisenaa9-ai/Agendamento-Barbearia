@@ -12,7 +12,7 @@ let loading=0,name=null;
 const box=el('section','today');box.id='today';box.setAttribute('aria-label','Hoje na barbearia');
 const date=el('p','today-date'),hello=el('h2','today-hello'),sub=el('p','today-sub'),actions=el('div','today-actions');
 const add=el('button','today-pill is-primary');add.type='button';add.append(icon('M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM12 14v4M10 16h4'),' Novo agendamento');
-add.onclick=()=>{$('nav-agenda').click();const d=$('adminbooking').closest('details');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});$('newcustomer').focus({preventScroll:true});};
+add.onclick=()=>{$('nav-agenda').click();window.StaffSubtabs?.show('agenda','Nova reserva');const d=$('adminbooking').closest('details');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});$('newcustomer').focus({preventScroll:true});};
 const desk=el('button','today-pill');desk.type='button';desk.append(icon('M20 6 9 17l-5-5'),' Abrir atendimentos');desk.onclick=()=>$('nav-atendimentos').click();
 actions.append(add,desk);
 const cards=el('div','today-cards'),income=el('article','today-card'),served=el('article','today-card'),day=el('article','today-card today-day'),status=el('p','growth-count');status.setAttribute('role','status');
@@ -64,10 +64,11 @@ async function load(){
  try{
   const next=new Date(Date.parse(today+'T00:00:00Z')+864e5).toISOString().slice(0,10);
   const [bookings,first]=await Promise.all([auth.request('/rest/v1/bookings?select=id,customer,service_name,barber_name,price,starts_at,ends_at,status,attendance_state,no_show&starts_at=gte.'+today+'T00:00:00&starts_at=lt.'+next+'T00:00:00&order=starts_at,id&limit=500'),who()]);
-  const ids=bookings.filter(b=>b.status!=='cancelled').map(b=>b.id),paid=new Map();
-  for(let i=0;i<ids.length;i+=80)for(const a of await auth.request('/rest/v1/attendances?select=booking_id,total,paid&booking_id=in.('+ids.slice(i,i+80).join(',')+')'))if(a.paid)paid.set(a.booking_id,Number(a.total)||0);
+  const ids=bookings.filter(b=>b.status!=='cancelled').map(b=>b.id),paid=new Map(),totals=new Map();
+  // Atendimento ainda não pago já tem o total com extras e desconto: é ele que ainda entra, não o preço da reserva.
+  for(let i=0;i<ids.length;i+=80)for(const a of await auth.request('/rest/v1/attendances?select=booking_id,total,paid&booking_id=in.('+ids.slice(i,i+80).join(',')+')'))(a.paid?paid:totals).set(a.booking_id,Number(a.total)||0);
   if(run!==loading)return;
-  hello.textContent=M.greeting(now)+(first?', '+first:'');status.textContent='';render(M.summarize(bookings,paid,now));
+  hello.textContent=M.greeting(now)+(first?', '+first:'');status.textContent='';render(M.summarize(bookings,paid,now,totals));
  }catch(e){if(run===loading)status.textContent=e.message;}
 }
 const ready=()=>auth.session()&&auth.role()==='admin'&&!tab.hidden;
