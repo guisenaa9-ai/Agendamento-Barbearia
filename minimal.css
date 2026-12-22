@@ -58,7 +58,8 @@ body.staff-page:has(#tab-dashboard:not([hidden])) #datefilters{display:none}
 /* Campos e botões (o :where não aumenta a prioridade: só troca o verde antigo do botão padrão do admin.css) */
 :where(.staff-page) button{background:var(--m-ink)}
 .staff-page :is(input,select,textarea){border-color:#e4e4e2!important;border-radius:12px!important;background:#fff!important}
-.staff-page .staff-content button:not(.staff-nav button):not(.cancel-close):not(.today-pill){border-radius:999px!important}
+.staff-page .staff-content button:not(.staff-nav button,.cancel-close,.today-pill,.growth-card,.manual-card,.manual-flow-node){border-radius:999px!important}
+.staff-page .new-barber-button{background:var(--m-ink)!important}
 .staff-page .staff-content button:not(:disabled):hover{transform:none!important;box-shadow:none!important}
 
 /* Início: saudação, resumo do dia e cartões */
