@@ -1,5 +1,6 @@
 ﻿(function(){
-const names={dashboard:'Visão geral e BI',agenda:'Agenda de clientes',financeiro:'Faturamento e comissões',caixa:'Caixa diário',servicos:'Serviços da barbearia',barbeiros:'Equipe e dados dos barbeiros',atendimentos:'Atendimentos',campanhas:'Campanhas',manual:'Manual do sistema'};
+// Mesma ordem do menu lateral (as setas do teclado seguem esta ordem).
+const names={dashboard:'Visão geral e BI',agenda:'Agenda de clientes',atendimentos:'Atendimentos',caixa:'Caixa diário',financeiro:'Faturamento e comissões',servicos:'Serviços da barbearia',barbeiros:'Equipe e dados dos barbeiros',campanhas:'Campanhas',manual:'Manual do sistema'};
 const $=id=>document.getElementById(id),all=Object.keys(names);
 let allowed=null;
 function select(name){
@@ -28,7 +29,7 @@ function setRole(role){
  document.querySelector('.staff-nav').setAttribute('aria-label',allowed?'Seções do balcão':'Seções do portal do chefe');
  document.querySelector('.staff-nav-label').textContent=allowed?'ATENDIMENTO':'SUA BARBEARIA';
  document.querySelector('.staff-toolbar .staff-eyebrow').textContent=allowed?'RECEPÇÃO E ATENDIMENTO':'VISÃO GERENCIAL';
- $('nav-atendimentos').textContent=allowed?'Balcão do dia':'Atendimentos';
+ $('nav-atendimentos').lastChild.textContent=allowed?'Balcão do dia':'Atendimentos';
  $('desknewbooking').hidden=!allowed;
  for(const name of all)$('nav-'+name).hidden=!!allowed&&!allowed.includes(name);
  for(const name of allowed||all)document.querySelector('.staff-nav').append($('nav-'+name));

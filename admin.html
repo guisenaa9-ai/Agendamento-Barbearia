@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="pole.css?v=services-64">
 <link rel="stylesheet" href="polish.css?v=services-64">
 <link rel="stylesheet" href="painel.css?v=services-64">
-<link rel="stylesheet" href="attendance.css?v=services-64"><link rel="stylesheet" href="design.css?v=services-64"><link rel="stylesheet" href="manual.css?v=growth-1"><link rel="stylesheet" href="balcao.css?v=balcao-1"><link rel="stylesheet" href="growth.css?v=painel-1"><link rel="stylesheet" href="calendar-picker.css?v=calendario-1"><script src="tema.js?v=services-64"></script>
+<link rel="stylesheet" href="attendance.css?v=services-64"><link rel="stylesheet" href="design.css?v=services-64"><link rel="stylesheet" href="manual.css?v=growth-1"><link rel="stylesheet" href="balcao.css?v=balcao-1"><link rel="stylesheet" href="growth.css?v=painel-1"><link rel="stylesheet" href="calendar-picker.css?v=calendario-1"><link rel="stylesheet" href="minimal.css?v=inicio-1"><script src="tema.js?v=services-64"></script>
 <body class="staff-page">
 <main>
 <header class="staff-header">
@@ -41,24 +41,19 @@
 <aside class="staff-sidebar">
 <p class="staff-nav-label">SUA BARBEARIA</p>
 <div class="staff-nav" role="tablist" aria-label="Seções do portal do chefe">
-<button id="nav-dashboard" role="tab" type="button" aria-selected="true" aria-controls="tab-dashboard">
-<span aria-hidden="true">◫</span>Dashboard e BI</button>
-<button id="nav-agenda" role="tab" type="button" aria-selected="false" aria-controls="tab-agenda" tabindex="-1">
-<span aria-hidden="true">▦</span>Agenda</button>
-<button id="nav-financeiro" role="tab" type="button" aria-selected="false" aria-controls="tab-financeiro" tabindex="-1">
-<span aria-hidden="true">R$</span>Financeiro</button>
-<button id="nav-caixa" role="tab" type="button" aria-selected="false" aria-controls="tab-caixa" tabindex="-1">
-<span aria-hidden="true">▣</span>Caixa diário</button>
-<button id="nav-servicos" role="tab" type="button" aria-selected="false" aria-controls="tab-servicos" tabindex="-1">
-<span aria-hidden="true">✂</span>Serviços</button>
-<button id="nav-barbeiros" role="tab" type="button" aria-selected="false" aria-controls="tab-barbeiros" tabindex="-1">
-<span aria-hidden="true">♙</span>Barbeiros</button>
-<button id="nav-atendimentos" role="tab" type="button" aria-selected="false" aria-controls="tab-atendimentos" tabindex="-1">
-<span aria-hidden="true">✓</span>Atendimentos</button>
-<button id="nav-campanhas" role="tab" type="button" aria-selected="false" aria-controls="tab-campanhas" tabindex="-1">
-<span aria-hidden="true">✉</span>Campanhas</button>
-<button id="nav-manual" role="tab" type="button" aria-selected="false" aria-controls="tab-manual" tabindex="-1">
-<span aria-hidden="true">?</span>Manual</button>
+<button id="nav-dashboard" role="tab" type="button" aria-selected="true" aria-controls="tab-dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+<p class="staff-nav-group group-agenda" aria-hidden="true">Dia a dia</p>
+<button id="nav-agenda" role="tab" type="button" aria-selected="false" aria-controls="tab-agenda" tabindex="-1"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Agenda</button>
+<p class="staff-nav-group group-financeiro" aria-hidden="true">Negócio</p>
+<button id="nav-financeiro" role="tab" type="button" aria-selected="false" aria-controls="tab-financeiro" tabindex="-1"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>Financeiro</button>
+<button id="nav-caixa" role="tab" type="button" aria-selected="false" aria-controls="tab-caixa" tabindex="-1"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 8l2-4h14l2 4M15 14h3"/></svg>Caixa diário</button>
+<button id="nav-servicos" role="tab" type="button" aria-selected="false" aria-controls="tab-servicos" tabindex="-1"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Serviços</button>
+<button id="nav-barbeiros" role="tab" type="button" aria-selected="false" aria-controls="tab-barbeiros" tabindex="-1"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Barbeiros</button>
+<button id="nav-atendimentos" role="tab" type="button" aria-selected="false" aria-controls="tab-atendimentos" tabindex="-1"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11l2 2 4-4"/></svg>Atendimentos</button>
+<p class="staff-nav-group group-campanhas" aria-hidden="true">Divulgar</p>
+<button id="nav-campanhas" role="tab" type="button" aria-selected="false" aria-controls="tab-campanhas" tabindex="-1"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>Campanhas</button>
+<p class="staff-nav-group group-manual" aria-hidden="true">Ajuda</p>
+<button id="nav-manual" role="tab" type="button" aria-selected="false" aria-controls="tab-manual" tabindex="-1"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Manual</button>
 </div>
 <p class="sidebar-caption">Uma agenda organizada.<br>Mais tempo para atender bem.</p>
 </aside>
@@ -300,7 +295,7 @@
 </script>
 <script src="staff-auth.js?v=sem2fa-1">
 </script>
-<script src="staff-tabs.js?v=subaba-1">
+<script src="staff-tabs.js?v=inicio-1">
 </script>
 <script src="service-cards.js?v=services-64"></script><script src="admin.js?v=baixas-1">
 </script>
@@ -312,6 +307,6 @@
 <script src="manual-app.js?v=painel-1"></script>
 <script src="growth.js?v=growth-1"></script>
 <script src="whatsapp-api.js?v=wa-1"></script>
-<script src="baixas.js?v=subabas-1"></script><script src="calendar-picker.js?v=calendario-1"></script><script src="aviso-site.js?v=calendario-1"></script><script src="dashboard-model.js?v=painel-1"></script><script src="dashboard-overview.js?v=painel-1"></script><script src="subtabs.js?v=calendario-1"></script>
+<script src="baixas.js?v=subabas-1"></script><script src="calendar-picker.js?v=calendario-1"></script><script src="aviso-site.js?v=calendario-1"></script><script src="dashboard-model.js?v=painel-1"></script><script src="dashboard-overview.js?v=painel-1"></script><script src="today-model.js?v=inicio-1"></script><script src="today-home.js?v=inicio-1"></script><script src="subtabs.js?v=calendario-1"></script>
 <script src="update-check.js?v=services-64" data-version="services-64"></script><button id="installapp" type="button" class="install-app" hidden>📲 Instalar app</button></body>
 </html>
