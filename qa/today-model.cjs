@@ -12,4 +12,5 @@ assert.deepEqual(s.hours,{from:8,to:14});assert.deepEqual(s.lanes.map(l=>l.name)
 assert.equal(s.lanes[1].items[0].from,510);
 const empty=M.summarize([],new Map(),'2026-12-22T07:00');assert.equal(empty.ahead,0);assert.equal(empty.next,null);assert.equal(empty.percent,0);assert.deepEqual(empty.hours,{from:9,to:18});
 assert.equal(M.greeting('2026-12-22T09:00'),'Bom dia');assert.equal(M.greeting('2026-12-22T12:00'),'Boa tarde');assert.equal(M.greeting('2026-12-22T19:30'),'Boa noite');
+const t=M.summarize(bookings,new Map([['a',55]]),'2026-12-22T10:20',new Map([['b',70]]));assert.equal(t.pending,150,'atendimento não pago usa o total com extras (70), não o preço (40)');
 console.log('today-model: ok');

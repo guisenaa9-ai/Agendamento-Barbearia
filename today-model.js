@@ -3,11 +3,11 @@
 (function(root){
 const hm=t=>String(t).slice(11,16),minutes=t=>{const [h,m]=hm(t).split(':').map(Number);return h*60+m;};
 function state(b){if(b.status==='cancelled')return 'cancelled';if(b.no_show)return 'missed';return b.attendance_state==='completed'?'done':b.attendance_state==='arrived'?'arrived':'next';}
-function summarize(bookings,paidByBooking,now){
+function summarize(bookings,paidByBooking,now,totalByBooking=new Map()){
  const active=bookings.filter(b=>b.status!=='cancelled').sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
  const ahead=active.filter(b=>state(b)==='next'&&b.starts_at.slice(0,16)>=now.slice(0,16));
  let paid=0,pending=0;
- for(const b of active){const v=paidByBooking.get(b.id);if(v!=null)paid+=v;else if(state(b)!=='missed')pending+=Number(b.price)||0;}
+ for(const b of active){const v=paidByBooking.get(b.id);if(v!=null)paid+=v;else if(state(b)!=='missed')pending+=totalByBooking.get(b.id)??(Number(b.price)||0);}
  const round=v=>Math.round(v*100)/100,expected=paid+pending;
  const lanes=new Map();for(const b of active){if(!lanes.has(b.barber_name))lanes.set(b.barber_name,[]);lanes.get(b.barber_name).push({start:hm(b.starts_at),end:hm(b.ends_at||b.starts_at),from:minutes(b.starts_at),to:minutes(b.ends_at||b.starts_at),customer:b.customer,service:b.service_name,state:state(b)});}
  const from=active.length?Math.floor(Math.min(...active.map(b=>minutes(b.starts_at)))/60):9,to=active.length?Math.ceil(Math.max(...active.map(b=>minutes(b.ends_at||b.starts_at)))/60):18;
